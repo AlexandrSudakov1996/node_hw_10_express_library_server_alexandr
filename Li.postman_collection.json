@@ -1,0 +1,191 @@
+{
+	"info": {
+		"_postman_id": "eb07189c-958c-42ea-bd13-7eef1c71ffa1",
+		"name": "Li",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "49499788",
+		"_collection_link": "https://www.postman.com/alexandrsudakov24-4124942/workspace/java-28-31/collection/49499788-eb07189c-958c-42ea-bd13-7eef1c71ffa1?action=share&source=collection_link&creator=49499788"
+	},
+	"item": [
+		{
+			"name": "GetAllBooks",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "http://localhost:3050/api",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "3050",
+					"path": [
+						"api"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "AddBook",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n    \"title\": \"The Catcher in the Rye\",\r\n    \"author\": \"J.D. Salinger\",\r\n    \"genre\": \"classic\",\r\n    \"year\": 1951\r\n  }",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost:3050/api",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "3050",
+					"path": [
+						"api"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "DeleteBook",
+			"request": {
+				"method": "DELETE",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n  \"title\": \"The Hobbit\",\r\n  \"author\": \"J.R.R. Tolkien\",\r\n  \"genre\": \"fantasy\",\r\n  \"year\": 1937\r\n}"
+				},
+				"url": {
+					"raw": "http://localhost:3050/api/?id=640",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "3050",
+					"path": [
+						"api",
+						""
+					],
+					"query": [
+						{
+							"key": "id",
+							"value": "640"
+						}
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "getBookByAuthor",
+			"protocolProfileBehavior": {
+				"disableBodyPruning": true
+			},
+			"request": {
+				"method": "GET",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n  \"title\": \"The Hobbit\",\r\n  \"author\": \"J.R.R. Tolkien\",\r\n  \"genre\": \"fantasy\",\r\n  \"year\": 1937\r\n}"
+				},
+				"url": {
+					"raw": "http://localhost:3050/api/author?author",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "3050",
+					"path": [
+						"api",
+						"author"
+					],
+					"query": [
+						{
+							"key": "author",
+							"value": null
+						}
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "PickBook",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n  \"readerName\": \"Anna\",\r\n  \"readerId\": 102\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost:3050/api/pick?id=917",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "3050",
+					"path": [
+						"api",
+						"pick"
+					],
+					"query": [
+						{
+							"key": "id",
+							"value": "917"
+						}
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "returnBook",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n  \"title\": \"The Hobbit\",\r\n  \"author\": \"J.R.R. Tolkien\",\r\n  \"genre\": \"fantasy\",\r\n  \"year\": 1937\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost:3050/api/return?id=917",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "3050",
+					"path": [
+						"api",
+						"return"
+					],
+					"query": [
+						{
+							"key": "id",
+							"value": "917"
+						}
+					]
+				}
+			},
+			"response": []
+		}
+	]
+}
